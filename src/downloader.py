@@ -28,9 +28,9 @@ def _download_sync(url: str, output_dir: str, audio_only: bool, progress_callbac
         'no_warnings': True,
         'extract_flat': False,
         'noplaylist': False,
-        'format': 'bv*+ba/b',
+        'format': 'bv*+ba[ext=m4a]/bv*+ba/b',
         'merge_output_format': 'mp4',
-        'format_sort': ['vcodec:h264', 'ext:mp4:m4a'],
+        'format_sort': ['vcodec:h264', 'acodec:aac', 'ext:mp4:m4a'],
         'restrictfilenames': True,
         'socket_timeout': 30,
         'remote_components': ['ejs:github']
