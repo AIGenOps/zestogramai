@@ -15,11 +15,11 @@ def is_supported_url(url: str) -> bool:
         path = parsed.path
         qs = urllib.parse.parse_qs(parsed.query)
         
-        # Instagram Reel checks
+        # Instagram Reel & Post checks
         if any(domain in netloc for domain in ("instagram.com", "instagr.am")):
-            if re.search(r"/(?:reels?|share/(?:r|reel))/([^/?#&]+)", path, re.IGNORECASE):
+            if re.search(r"/(?:p|reels?|share/(?:r|reel|p))/([^/?#&]+)", path, re.IGNORECASE):
                 return True
-            if re.search(r"^/[^/]+/(?:reels?)/([^/?#&]+)", path, re.IGNORECASE):
+            if re.search(r"^/[^/]+/(?:p|reels?)/([^/?#&]+)", path, re.IGNORECASE):
                 return True
             return False
             
